@@ -1346,7 +1346,7 @@
         .floating-dock {
             position: fixed;
             right: 20px;
-            bottom: 68px;
+            bottom: 20px;
             z-index: 950;
             display: flex;
             flex-direction: column;
@@ -1465,8 +1465,7 @@
             .trust-stat span { font-size: 9.5px; letter-spacing: 0.04em; }
         }
         @media (max-width: 640px) {
-            body { padding-bottom: 0; font-size: 16px; line-height: 25px; }
-            footer { padding-bottom: 136px; }
+            body { padding-bottom: 76px; font-size: 16px; line-height: 25px; }
             .container { padding: 0 14px; }
             .header-inner { gap: 8px; }
             .brand { gap: 8px; min-width: 0; flex: 1; }
@@ -1504,35 +1503,32 @@
             .floating-dock { display: none; }
             .sticky-mobile {
                 display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                left: 12px;
-                right: auto;
-                bottom: 14px;
-                width: auto;
-                background: transparent;
-                border-top: none;
-                padding: 0;
-                gap: 8px;
-                box-shadow: none;
+                flex-direction: row;
+                align-items: center;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                background: var(--color-dark-deep);
+                border-top: 2px solid var(--color-accent);
+                padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+                gap: 10px;
+                box-shadow: var(--shadow-sm);
             }
             .sticky-mobile a {
-                flex: none;
-                min-width: 114px;
-                padding: 8px 13px;
-                font-size: 12px;
+                flex: 1 1 0;
+                min-width: 0;
+                padding: 11px 8px;
+                font-size: 12.5px;
                 font-weight: 800;
-                border-radius: 999px;
-                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30);
+                border-radius: var(--radius-sm);
+                box-shadow: none;
                 white-space: nowrap;
             }
             .sticky-mobile .btn-navy {
-                background: var(--color-primary);
+                background: rgba(255, 255, 255, 0.1);
                 color: var(--color-white);
-                border: 2px solid var(--color-accent);
-            }
-            .sticky-mobile .btn-wa-green {
-                border: 2px solid rgba(255, 255, 255, 0.88);
+                border: 1px solid rgba(255, 255, 255, 0.45);
             }
         }
     </style>
