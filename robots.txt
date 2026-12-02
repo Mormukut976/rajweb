@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://secuirtymaster.netlify.app/sitemap.xml
+Sitemap: https://arsecurirty.site/sitemap.xml
