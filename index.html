@@ -2155,7 +2155,11 @@
             const name = document.getElementById('qdName').value.trim();
             const phone = document.getElementById('qdPhone').value.trim();
             const text = `Hi AR Security,\n\nService: ${service}\nTeam Size: ${count}\nDuty Shift: ${shift}\nDress Code: ${uniform}\nLocation: ${area || 'Jaipur'}\nName: ${name}\nPhone: ${phone}\nRequest: Free Quote & Availability`;
-            window.open('https://wa.me/918890098667?text=' + encodeURIComponent(text), '_blank', 'noopener');
+            const waUrl = 'https://wa.me/918890098667?text=' + encodeURIComponent(text);
+            try { sessionStorage.setItem('ar_last_wa', waUrl); } catch (err) {}
+            if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'booking', event_label: service });
+            window.open(waUrl, '_blank', 'noopener');
+            setTimeout(() => { window.location.href = 'thank-you.html'; }, 250);
         });
 
         const fBtns = document.querySelectorAll('.f-btn');
@@ -2202,7 +2206,11 @@
         document.getElementById('contactForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const text = `Hi AR Security,\n\nName: ${document.getElementById('name').value.trim()}\nEmail: ${document.getElementById('email').value.trim()}\nPhone: ${document.getElementById('phone').value.trim()}\nMessage: ${document.getElementById('message').value.trim()}`;
-            window.open('https://wa.me/918890098667?text=' + encodeURIComponent(text), '_blank', 'noopener');
+            const waUrl = 'https://wa.me/918890098667?text=' + encodeURIComponent(text);
+            try { sessionStorage.setItem('ar_last_wa', waUrl); } catch (err) {}
+            if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'contact', event_label: 'contact_form' });
+            window.open(waUrl, '_blank', 'noopener');
+            setTimeout(() => { window.location.href = 'thank-you.html'; }, 250);
         });
     </script>
 </body>
