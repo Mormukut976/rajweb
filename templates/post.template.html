@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{POST_HEAD_SEO}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito Sans', sans-serif; background: #F8FAFC; color: #1E293B; line-height: 1.7; }
+        header { background: #182531; border-bottom: 3px solid #D19D40; padding: 14px 20px; position: sticky; top: 0; z-index: 50; }
+        .wrap { max-width: 1100px; margin: 0 auto; }
+        .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; }
+        .brand-name { font-size: 18px; font-weight: 800; letter-spacing: 0.04em; }
+        .brand-sub { display: block; font-size: 10px; font-weight: 700; color: #D19D40; letter-spacing: 0.12em; }
+        .head-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 5px; font-weight: 800; font-size: 13px; text-decoration: none; }
+        .btn-gold { background: #D19D40; color: #182531; }
+        .btn-wa { background: #16A34A; color: #FFFFFF; }
+        .btn-navy { background: #23265C; color: #FFFFFF; }
+        main { padding: 36px 16px 64px; }
+        .article-shell { max-width: 860px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E5E7EB; border-top: 5px solid #D19D40; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+        .crumb { padding: 16px 28px; background: #F8FAFC; border-bottom: 1px solid #E5E7EB; font-size: 13px; color: #4B5563; }
+        .crumb a { color: #23265C; font-weight: 700; text-decoration: none; }
+        .hero-media { position: relative; max-height: 430px; overflow: hidden; background: #141e28; display: flex; justify-content: center; }
+        .hero-media img { width: 100%; max-height: 430px; object-fit: contain; }
+        .article-body { padding: 32px 28px; }
+        .tag { display: inline-block; background: rgba(209, 157, 64, 0.16); color: #9A6E1D; padding: 4px 12px; border-radius: 5px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+        h1 { font-size: 34px; line-height: 1.22; font-weight: 800; color: #23265C; margin: 12px 0; }
+        .meta-line { font-size: 13px; color: #64748B; margin-bottom: 22px; }
+        .content h2 { font-size: 22px; color: #23265C; font-weight: 800; margin: 24px 0 10px; }
+        .content p { font-size: 16.5px; color: #334155; margin-bottom: 14px; }
+        .content ul { margin: 10px 0 18px 22px; color: #334155; }
+        .content li { margin-bottom: 6px; font-size: 16px; }
+        .cta-box { margin-top: 30px; background: #182531; color: #FFFFFF; border-left: 5px solid #D19D40; border-radius: 8px; padding: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .cta-box h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+        .cta-box p { font-size: 14px; color: #CBD5E1; margin: 0; }
+        footer { background: #182531; color: #CBD5E1; text-align: center; padding: 20px 16px; font-size: 13px; border-top: 3px solid #D19D40; }
+        @media (max-width: 640px) { h1 { font-size: 26px; } .article-body { padding: 22px 18px; } .head-btns .btn-navy { display: none; } }
+    </style>
+</head>
+<body>
+    {{POST_BODY_HTML}}
+</body>
+</html>

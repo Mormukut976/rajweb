@@ -1,0 +1,373 @@
+{
+  "seo": {
+    "title": "AR Security Jaipur | Security Guards, Bouncers & VIP Protection Services",
+    "description": "Hire trained security guards, bouncers, VIP bodyguards & event security in Jaipur. AR Security provides 24/7 protection for weddings, clubs, hotels & businesses across Jamdoli, Vaishali Nagar, Mansarovar & C-Scheme. Call +91 88900 98667.",
+    "keywords": "AR Security Jaipur, bouncer service in Jaipur, security guard agency in Jaipur, VIP protection Jaipur, event security guards Jaipur, club bouncers Jaipur, security agency Jamdoli Jaipur",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://arsecurirty.site/",
+    "googleVerification": "7zEt29i5dPpzoKaXv4QZfLjOmdwdiYJ_KIzA6Rg7nsA",
+    "gaId": "G-VPCJH6G6TS",
+    "ogSiteName": "AR Security Jaipur",
+    "ogTitle": "AR Security Jaipur | Security Guards, Bouncers & VIP Protection",
+    "ogDescription": "Trusted security guards, bouncers, VIP escorts and event security force across Jaipur. 15+ years experience, 1500+ clients, 24/7 rapid response.",
+    "ogImage": "https://arsecurirty.site/hero-jaipur-palace.jpg",
+    "ogImageAlt": "AR Security Jaipur Bouncers and VIP Guard Force",
+    "twitterTitle": "AR Security Jaipur | Elite Security & Bouncer Force",
+    "twitterDescription": "24/7 bouncers, event security, VIP bodyguards & venue guarding across Jaipur. Call +91 88900 98667.",
+    "geoPlacename": "Jaipur, Rajasthan",
+    "geoLat": 26.908,
+    "geoLng": 75.8838,
+    "robotsTxt": "User-agent: *\nAllow: /\n\nSitemap: https://arsecurirty.site/sitemap.xml\n",
+    "extraSitemapUrls": []
+  },
+  "business": {
+    "name": "AR SECURITY",
+    "schemaName": "AR Security",
+    "alternateName": "AR Security Jaipur",
+    "tagline": "TRUST • INTEGRITY • PROTECTION",
+    "sinceYear": "2008",
+    "priceRange": "₹₹",
+    "ratingValue": "4.9",
+    "reviewCount": "1500",
+    "phoneDisplay": "+91 88900 98667",
+    "phoneSchema": "+91-88900-98667",
+    "phoneHref": "tel:+918890098667",
+    "whatsappNumber": "918890098667",
+    "email": "rajsharmakothotyal122@gmail.com",
+    "streetAddress": "Plot No 14, Rathi Krishan Enclave, Sumel Road, Keshav Vidyapeeth, Jamdoli",
+    "locality": "Jaipur",
+    "region": "RJ",
+    "country": "IN",
+    "shortAddress": "Plot No 14, Rathi Krishan Enclave, Sumel Road, Jamdoli, Jaipur",
+    "fullAddress": "Plot No 14, Rathi Krishan Enclave, Sumel Road, Keshav Vidyapeeth, Jamdoli, Jaipur, Rajasthan",
+    "mapQuery": "Plot No 14 Rathi Krishan Enclave Sumel Road Keshav Vidyapeeth Jamdoli Jaipur",
+    "coverageAreas": [
+      "Jamdoli",
+      "Sumel Road",
+      "C-Scheme",
+      "Vaishali Nagar",
+      "Mansarovar",
+      "Malviya Nagar",
+      "Jagatpura",
+      "Raja Park",
+      "Tonk Road",
+      "Ajmer Road",
+      "JLN Marg",
+      "Bapu Nagar"
+    ],
+    "footerBio": "Providing elite security services across Jaipur since 2008. Your safety is our mission.",
+    "copyrightLeft": "© 2026 AR Security. All Rights Reserved. | Licensed Security Provider",
+    "copyrightRight": "24/7 Protection Across Jaipur, Rajasthan"
+  },
+  "hero": {
+    "title": "JAIPUR’S ELITE SECURITY & BOUNCER FORCE",
+    "subtitle": "Modernizing safety for events, venues, and residential properties. Backed by 15+ years of trusted expertise across Jaipur.",
+    "primaryBtn": "Get a Free Quote",
+    "secondaryBtnPrefix": "Call Now:",
+    "stat1Val": "1500+",
+    "stat1Label": "Clients Secured",
+    "stat2Val": "24/7",
+    "stat2Label": "Rapid Response",
+    "slides": [
+      {
+        "img": "hero-jaipur-palace.jpg",
+        "alt": "AR Security Jaipur Elite Security and Bouncer Force",
+        "fallback": "https://res.cloudinary.com/dpkbb5pko/image/upload/c_fill,g_auto,w_1600,h_800,f_auto,q_auto/v1767005021/Gemini_Generated_Image_zicla0zicla0zicl_hhopsu.png"
+      },
+      {
+        "img": "hero-hawa-mahal.jpg",
+        "alt": "AR Security VIP Bouncer Squad at Hawa Mahal Jaipur",
+        "fallback": "https://res.cloudinary.com/dpkbb5pko/image/upload/c_fill,g_auto,w_1600,h_800,f_auto,q_auto/v1767005022/Gemini_Generated_Image_922o4r922o4r922o_cpcwhg.png"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "val": "15+",
+      "label": "Years of Excellence"
+    },
+    {
+      "val": "1500+",
+      "label": "Clients Protected"
+    },
+    {
+      "val": "500+",
+      "label": "Events Secured"
+    },
+    {
+      "val": "98%",
+      "label": "Client Retention"
+    }
+  ],
+  "servicesSection": {
+    "kicker": "Our Services",
+    "title": "Comprehensive Security Solutions",
+    "subtitle": "From event security to VIP protection, we provide elite security services tailored to your specific needs across Jaipur.",
+    "items": [
+      {
+        "title": "Nightclub & Bar Security",
+        "badge": "Bouncer Squad",
+        "img": "bouncer-lounge.jpg",
+        "desc": "Professional bouncers trained to manage crowds, check IDs, and handle difficult situations in nightlife venues with discretion.",
+        "ctaText": "Request Bouncers"
+      },
+      {
+        "title": "Event Security",
+        "badge": "500+ Events",
+        "img": "team-beret-squad.jpg",
+        "desc": "Complete security solutions for concerts, festivals, private parties, and corporate events ensuring guest safety.",
+        "ctaText": "Book Event Team"
+      },
+      {
+        "title": "VIP Protection",
+        "badge": "Close Protection",
+        "img": "team-vip-escort.jpg",
+        "desc": "Discreet and professional security for celebrities, executives, and high-profile individuals at events and venues.",
+        "ctaText": "Book VIP Escort"
+      },
+      {
+        "title": "Venue Security",
+        "badge": "24/7 Guarding",
+        "img": "team-tactical-4.jpg",
+        "desc": "Comprehensive security solutions for restaurants, hotels, casinos, and entertainment complexes with 24/7 monitoring.",
+        "ctaText": "Hire Venue Guards"
+      },
+      {
+        "title": "Crowd Control",
+        "badge": "Crowd Ops",
+        "img": "event-vip-crew.jpg",
+        "desc": "Expert management of large crowds with proven techniques to maintain order and prevent incidents effectively.",
+        "ctaText": "Request Crowd Unit"
+      },
+      {
+        "title": "Security Consulting",
+        "badge": "Risk Planning",
+        "img": "bodyguard-suv-armed.jpg",
+        "desc": "Professional risk assessment and security planning to develop effective safety protocols for your business.",
+        "ctaText": "Request Assessment"
+      }
+    ]
+  },
+  "bookingSection": {
+    "kicker": "Fast Jaipur Booking",
+    "title": "Book Trained Security Guards & Bouncers in 3 Simple Steps",
+    "subtitle": "Need security for a wedding, nightclub, showroom, corporate event, or society in Jaipur? Get immediate deployment support from our team.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Share Your Event or Property Details",
+        "desc": "Pick your service, required personnel count, shift hours, and Jaipur location."
+      },
+      {
+        "num": "02",
+        "title": "Instant Consultation & Custom Quote",
+        "desc": "Our team confirms affordable & flexible package rates directly on WhatsApp or call."
+      },
+      {
+        "num": "03",
+        "title": "Verified Squad Deployment",
+        "desc": "Licensed, trained bouncers & guards arrive on-time with 24/7 supervisor oversight."
+      }
+    ],
+    "boxTitle": "Request Your Security Team",
+    "boxSub": "Fill in quick details below — sends a complete brief directly to AR Security on WhatsApp."
+  },
+  "aboutSection": {
+    "kicker": "Why Choose Us",
+    "title": "Your Safety Is Our Priority",
+    "subtitle": "We do not just provide guards, we deliver peace of mind. Our goal is to build a safe environment where you can focus on what matters most while we handle your security.",
+    "img": "about-guard.png",
+    "imgAlt": "AR Security - Professional Security Guard in Jaipur",
+    "barLeft": "#1 Rated Security in Jaipur",
+    "barRight": "4.9★ Client Rating",
+    "points": [
+      "Experienced & well-trained security guards",
+      "24/7 monitoring & quick response team",
+      "Affordable & flexible security packages",
+      "Trusted by businesses across Jaipur",
+      "Licensed & verified professionals"
+    ]
+  },
+  "leaderSection": {
+    "kicker": "Our Team",
+    "title": "Meet Our Security Leader",
+    "subtitle": "Led by experienced professionals with decades of security expertise",
+    "badge": "Security Team Leader • Since 2008",
+    "name": "Raj Sharma",
+    "img": "leader-raj-sharma.jpg",
+    "bio": "15+ years of experience in security management, specializing in crowd control, venue security, and VIP protection across Jaipur.",
+    "stats": [
+      {
+        "val": "15+ Yrs",
+        "label": "Field Leadership"
+      },
+      {
+        "val": "500+",
+        "label": "Events Led"
+      },
+      {
+        "val": "24/7",
+        "label": "Direct Oversight"
+      }
+    ],
+    "tags": [
+      "Crowd Control",
+      "Venue Security",
+      "VIP Protection",
+      "Licensed Force"
+    ]
+  },
+  "gallerySection": {
+    "kicker": "Gallery",
+    "title": "Our Work in Action",
+    "subtitle": "See our bouncers, tactical squads, and armed VIP bodyguards in action across Jaipur",
+    "items": [
+      {
+        "img": "team-vip-escort.jpg",
+        "cap": "AR Security VIP Escort Team",
+        "badge": "VIP Escort",
+        "cat": "field"
+      },
+      {
+        "img": "team-tactical-4.jpg",
+        "cap": "Tactical Radio Bouncer Squad",
+        "badge": "Tactical Unit",
+        "cat": "field"
+      },
+      {
+        "img": "bouncer-lounge.jpg",
+        "cap": "Club & Lounge Bouncer Security",
+        "badge": "Bouncer Guard",
+        "cat": "field"
+      },
+      {
+        "img": "team-beret-squad.jpg",
+        "cap": "Uniformed Beret Event Squad",
+        "badge": "Beret Squad",
+        "cat": "field"
+      },
+      {
+        "img": "pso-trio-suv.jpg",
+        "cap": "Armed Convoy Trio with VIP SUV",
+        "badge": "Armed Convoy",
+        "cat": "pso"
+      },
+      {
+        "img": "pso-defender-vip.jpg",
+        "cap": "Luxury Defender VIP Close Protection",
+        "badge": "Defender PSO",
+        "cat": "pso"
+      },
+      {
+        "img": "pso-innova-escort.jpg",
+        "cap": "Highway VIP Escort Officer",
+        "badge": "Highway Escort",
+        "cat": "pso"
+      },
+      {
+        "img": "bodyguard-suv-armed.jpg",
+        "cap": "Armed Personal Security & Convoy",
+        "badge": "Armed PSO",
+        "cat": "pso"
+      },
+      {
+        "img": "pso-camo-officer.jpg",
+        "cap": "Licensed Armed PSO Guard",
+        "badge": "Tactical PSO",
+        "cat": "pso"
+      },
+      {
+        "img": "pso-navy-cargo.jpg",
+        "cap": "Personal Bodyguard Duty",
+        "badge": "VIP Bodyguard",
+        "cat": "pso"
+      },
+      {
+        "img": "pso-drop-holster.jpg",
+        "cap": "Special Escort Officer",
+        "badge": "Close Escort",
+        "cat": "pso"
+      },
+      {
+        "img": "pso-vest-lounge.jpg",
+        "cap": "Tactical Vest Armed PSO Officer",
+        "badge": "Armed PSO Vest",
+        "cat": "pso"
+      },
+      {
+        "img": "team-leadership-duo.jpg",
+        "cap": "AR Security Command & Leadership Team",
+        "badge": "Command Duo",
+        "cat": "field"
+      },
+      {
+        "img": "event-vip-crew.jpg",
+        "cap": "Celebrity & Media Event Protection",
+        "badge": "Celebrity VIP",
+        "cat": "field"
+      },
+      {
+        "img": "vip-banquet-escort.jpg",
+        "cap": "VVIP Banquet Security Protection",
+        "badge": "Event Protection",
+        "cat": "field"
+      },
+      {
+        "img": "helicopter-squad.jpg",
+        "cap": "Elite Helicopter & Event Reception Team",
+        "badge": "Elite Squad",
+        "cat": "field"
+      }
+    ]
+  },
+  "testimonialsSection": {
+    "kicker": "Testimonials",
+    "title": "What Our Clients Say",
+    "subtitle": "Trusted by hundreds of clients across Jaipur for their security needs",
+    "items": [
+      {
+        "initials": "RK",
+        "name": "Ravi Kumar",
+        "location": "Mansarovar, Jaipur",
+        "text": "We hired AR Security for our apartment society in Mansarovar. The guard maintains visitor entries properly and is very polite with residents."
+      },
+      {
+        "initials": "SS",
+        "name": "Shyam Sharma",
+        "location": "Vaishali Nagar, Jaipur",
+        "text": "For our showroom, the team provided disciplined security and good crowd management during peak hours. Professional behaviour throughout."
+      },
+      {
+        "initials": "RV",
+        "name": "Ravi Verma",
+        "location": "Wedding Event, Jaipur",
+        "text": "We booked them for wedding event security. Entry control and parking were handled smoothly, and the bouncers managed everything calmly."
+      }
+    ]
+  },
+  "contactSection": {
+    "kicker": "Contact",
+    "title": "Let’s Discuss Your Security Needs",
+    "subtitle": "Ready to secure your property or event? Contact us today for a free consultation and customized security solution.",
+    "formTitle": "Send Direct Message"
+  },
+  "ctaBanner": {
+    "title": "Need Security Guards or Bouncers in Jaipur Today?",
+    "subtitle": "Trusted by 1500+ clients since 2008. Talk directly with our Jaipur team for weddings, nightclubs, events, and VIP protection."
+  },
+  "faqs": [
+    {
+      "q": "How fast can AR Security deploy bouncers or guards in Jaipur?",
+      "a": "AR Security offers 24/7 rapid deployment across Jaipur for nightclubs, weddings, corporate events, and residential venues. Call +91 88900 98667 or message on WhatsApp for immediate dispatch."
+    },
+    {
+      "q": "Which areas in Jaipur does AR Security cover?",
+      "a": "Based in Jamdoli on Sumel Road, AR Security serves all major Jaipur areas including C-Scheme, Vaishali Nagar, Mansarovar, Malviya Nagar, Jagatpura, Raja Park, Tonk Road, JLN Marg, and Ajmer Road."
+    },
+    {
+      "q": "What security services does AR Security Jaipur provide?",
+      "a": "We provide licensed nightclub and bar bouncers, event and wedding security teams, VIP close protection escorts, 24/7 venue guarding, crowd control units, and risk consulting."
+    }
+  ],
+  "posts": []
+}

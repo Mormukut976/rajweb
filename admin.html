@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>AR Security Admin | SEO, Content &amp; Media Manager</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L8 14v16c0 15 10.2 28.5 24 32 13.8-3.5 24-17 24-32V14L32 4z' fill='%23182531' stroke='%23D19D40' stroke-width='4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='21' fill='%23D19D40'%3EAR%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #23265C;
+            --dark: #182531;
+            --slate: #2E4352;
+            --gold: #D19D40;
+            --gold-hover: #b8852d;
+            --bg: #F1F5F9;
+            --card: #FFFFFF;
+            --border: #E2E8F0;
+            --text: #0F172A;
+            --muted: #64748B;
+            --green: #16A34A;
+            --red: #DC2626;
+        }
+        body {
+            font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 90px;
+        }
+        button, input, textarea, select { font-family: inherit; }
+
+        /* Topbar */
+        .topbar {
+            background: var(--dark);
+            border-bottom: 3px solid var(--gold);
+            color: #FFFFFF;
+            position: sticky;
+            top: 0;
+            z-index: 60;
+        }
+        .topbar-inner {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+        .brand strong { font-size: 17px; font-weight: 800; display: block; }
+        .brand span { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.08em; }
+        .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-gold { background: var(--gold); color: var(--dark); }
+        .btn-gold:hover:not(:disabled) { background: var(--gold-hover); }
+        .btn-navy { background: var(--navy); color: #FFFFFF; }
+        .btn-navy:hover:not(:disabled) { background: #191c47; }
+        .btn-green { background: var(--green); color: #FFFFFF; }
+        .btn-red { background: #FEE2E2; color: var(--red); border-color: #FECACA; }
+        .btn-red:hover:not(:disabled) { background: var(--red); color: #FFFFFF; }
+        .btn-outline { background: #FFFFFF; color: var(--text); border-color: var(--border); }
+        .btn-outline:hover:not(:disabled) { border-color: var(--navy); color: var(--navy); }
+        .btn-dark-ghost { background: rgba(255,255,255,0.1); color: #FFFFFF; border-color: rgba(255,255,255,0.22); }
+        .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+        /* Login View */
+        .login-wrap {
+            max-width: 480px;
+            margin: 56px auto;
+            padding: 0 16px;
+        }
+        .login-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--gold);
+            border-radius: 10px;
+            padding: 32px 26px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        }
+        .login-card h1 { font-size: 24px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+        .login-card p { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+
+        .setup-warn {
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            color: #78350F;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+        .setup-warn code {
+            background: rgba(0,0,0,0.08);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* Dashboard Shell */
+        .container { max-width: 1260px; margin: 22px auto; padding: 0 18px; }
+        .tabs-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            background: #FFFFFF;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .tab-btn {
+            padding: 9px 15px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .tab-btn:hover { background: #F8FAFC; color: var(--navy); }
+        .tab-btn.active { background: var(--navy); color: #FFFFFF; }
+
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        .panel-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .panel-head h2 { font-size: 18px; font-weight: 800; color: var(--navy); }
+        .panel-head small { color: var(--muted); font-size: 13px; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .field { margin-bottom: 14px; }
+        .field label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+        .field label span.count { font-weight: 700; color: var(--muted); }
+        .ctrl {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #FFFFFF;
+            color: var(--text);
+        }
+        .ctrl:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(35, 38, 92, 0.1); }
+        textarea.ctrl { min-height: 88px; resize: vertical; line-height: 1.5; }
+
+        /* Google Snippet Preview */
+        .serp-box {
+            background: #FFFFFF;
+            border: 1px solid #DFE1E5;
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+        }
+        .serp-url { font-size: 12.5px; color: #202124; margin-bottom: 4px; }
+        .serp-title { font-size: 19px; color: #1A0DAB; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+        .serp-desc { font-size: 13.5px; color: #4D5156; line-height: 1.5; }
+
+        /* Item Cards */
+        .repeat-item {
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 14px;
+            background: #F8FAFC;
+        }
+        .repeat-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .repeat-head strong { font-size: 14.5px; color: var(--navy); }
+        .img-picker-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .thumb-sm {
+            width: 72px;
+            height: 72px;
+            border-radius: 6px;
+            object-fit: cover;
+            background: var(--dark);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        /* Media Library */
+        .upload-zone {
+            border: 2px dashed #94A3B8;
+            border-radius: 8px;
+            padding: 26px 18px;
+            text-align: center;
+            background: #F8FAFC;
+            cursor: pointer;
+            margin-bottom: 18px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .upload-zone:hover, .upload-zone.drag { border-color: var(--navy); background: #EEF2FF; }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 14px;
+        }
+        .media-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .media-card img {
+            width: 100%;
+            height: 145px;
+            object-fit: contain;
+            background: #141e28;
+        }
+        .media-meta { padding: 10px; font-size: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+        .media-name { font-weight: 700; word-break: break-all; color: var(--text); }
+        .media-btns { display: flex; gap: 6px; }
+
+        /* Sticky Publish Bar */
+        .publish-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark);
+            color: #FFFFFF;
+            border-top: 3px solid var(--gold);
+            z-index: 70;
+            padding: 12px 18px;
+            box-shadow: 0 -8px 24px rgba(0,0,0,0.18);
+        }
+        .publish-inner {
+            max-width: 1260px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .status-pill {
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+        .dot.dirty { background: #F59E0B; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            z-index: 200;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .modal.open { display: flex; align-items: flex-start; justify-content: center; }
+        .modal-box {
+            width: 100%;
+            max-width: 920px;
+            background: #FFFFFF;
+            border-radius: 10px;
+            padding: 22px;
+            margin: 20px auto;
+        }
+
+        .toast {
+            position: fixed;
+            top: 76px;
+            right: 18px;
+            z-index: 300;
+            background: var(--dark);
+            color: #FFFFFF;
+            border-left: 4px solid var(--gold);
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.24);
+            display: none;
+            max-width: 380px;
+        }
+        .toast.show { display: block; }
+        .hidden { display: none !important; }
+
+        .publish-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        @media (max-width: 768px) {
+            body { padding-bottom: 132px; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .publish-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+            .publish-btns { display: grid; grid-template-columns: auto 1fr; gap: 8px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand">
+                <svg width="36" height="38" viewBox="0 0 46 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 3L5 10V23C5 34.5 12.6 42.8 23 45C33.4 42.8 41 34.5 41 23V10L23 3Z" fill="#182531" stroke="#D19D40" stroke-width="2.5"/><text x="23" y="29" text-anchor="middle" fill="#D19D40" font-family="Nunito Sans, sans-serif" font-size="16" font-weight="800">AR</text></svg>
+                <div>
+                    <strong>AR SECURITY • SEO &amp; CMS ADMIN</strong>
+                    <span>LIVE WEBSITE, SEO &amp; PHOTO MANAGER</span>
+                </div>
+            </a>
+            <div class="top-actions">
+                <a href="index.html" target="_blank" class="btn btn-dark-ghost btn-sm"><i class="fas fa-external-link-alt"></i> View Live Site</a>
+                <button id="logoutBtn" class="btn btn-red btn-sm hidden"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- LOGIN SCREEN -->
+    <section id="loginSection" class="login-wrap">
+        <div class="login-card">
+            <h1><i class="fas fa-shield-alt" style="color:var(--gold); margin-right:6px;"></i> Admin Login</h1>
+            <p>Yahan se SEO Title, Meta Description, Keywords, Schema, Photos Upload/Delete, Services, Reviews aur SEO Guides sab manage kar sakte hain (bina GitHub account ke).</p>
+            <div id="setupWarn" class="setup-warn hidden"></div>
+            <form id="loginForm">
+                <div class="field">
+                    <label for="adminPass">Admin Password</label>
+                    <input type="password" id="adminPass" class="ctrl" placeholder="Netlify ADMIN_PASSWORD daalein" required>
+                </div>
+                <button type="submit" id="loginSubmitBtn" class="btn btn-navy" style="width:100%; padding:12px;">
+                    <i class="fas fa-unlock-alt"></i> Open Admin Panel
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <main id="dashboard" class="container hidden">
+        <div class="tabs-bar">
+            <button class="tab-btn active" data-tab="seo"><i class="fas fa-search"></i> SEO, Google &amp; Schema</button>
+            <button class="tab-btn" data-tab="sections"><i class="fas fa-home"></i> Hero, About &amp; Leader</button>
+            <button class="tab-btn" data-tab="services"><i class="fas fa-briefcase"></i> Services</button>
+            <button class="tab-btn" data-tab="media"><i class="fas fa-images"></i> Photo Upload &amp; Gallery</button>
+            <button class="tab-btn" data-tab="reviews"><i class="fas fa-star"></i> Reviews &amp; Contact</button>
+            <button class="tab-btn" data-tab="posts"><i class="fas fa-file-alt"></i> SEO Pages / Blogs</button>
+        </div>
+
+        <!-- TAB 1: SEO & GOOGLE -->
+        <section id="tab-seo" class="tab-pane active">
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <h2>Google Search Preview &amp; Meta Tags</h2>
+                        <small>Title (50–60 chars) aur Description (140–160 chars) likhte hi live preview niche dikhega</small>
+                    </div>
+                </div>
+                <div class="serp-box">
+                    <div class="serp-url" id="serpUrl">https://arsecurirty.site/</div>
+                    <div class="serp-title" id="serpTitle"></div>
+                    <div class="serp-desc" id="serpDesc"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>SEO Page Title <span class="count" id="titleCount">0 chars</span></label>
+                        <input type="text" class="ctrl" data-bind="seo.title" id="seoTitleInput">
+                    </div>
+                    <div class="field">
+                        <label>Canonical URL</label>
+                        <input type="text" class="ctrl" data-bind="seo.canonical">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Meta Description <span class="count" id="descCount">0 chars</span></label>
+                    <textarea class="ctrl" data-bind="seo.description" id="seoDescInput"></textarea>
+                </div>
+                <div class="field">
+                    <label>Meta Keywords (comma separated)</label>
+                    <textarea class="ctrl" data-bind="seo.keywords" style="min-height:66px;"></textarea>
+                </div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label>Robots Meta</label>
+                        <input type="text" class="ctrl" data-bind="seo.robots">
+                    </div>
+                    <div class="field">
+                        <label>Google Search Console Verification Code</label>
+                        <input type="text" class="ctrl" data-bind="seo.googleVerification" placeholder="content=... code">
+                    </div>
+                    <div class="field">
+                        <label>Google Analytics Measurement ID (GA4)</label>
+                        <input type="text" class="ctrl" data-bind="seo.gaId" placeholder="G-XXXXXXXXXX">
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <h2>WhatsApp / Social Preview (OG &amp; Twitter Cards)</h2>
+                        <small>Jab koi website link WhatsApp ya Facebook par share karega tab ye dikhega</small>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label>OG Title</label><input type="text" class="ctrl" data-bind="seo.ogTitle"></div>
+                    <div class="field"><label>OG Share Image URL</label><input type="text" class="ctrl" data-bind="seo.ogImage"></div>
+                </div>
+                <div class="field"><label>OG Description</label><textarea class="ctrl" data-bind="seo.ogDescription"></textarea></div>
+                <div class="grid-2">
+                    <div class="field"><label>Twitter Title</label><input type="text" class="ctrl" data-bind="seo.twitterTitle"></div>
+                    <div class="field"><label>Twitter Description</label><input type="text" class="ctrl" data-bind="seo.twitterDescription"></div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <h2>Local SEO Schema, Geo &amp; FAQ Rich Snippets</h2>
+                        <small>Google Local Pack &amp; FAQ rich results ke liye structured JSON-LD data</small>
+                    </div>
+                    <button type="button" class="btn btn-navy btn-sm" id="addFaqBtn"><i class="fas fa-plus"></i> Add FAQ</button>
+                </div>
+                <div class="grid-3">
+                    <div class="field"><label>Geo Latitude</label><input type="number" step="any" class="ctrl" data-bind="seo.geoLat"></div>
+                    <div class="field"><label>Geo Longitude</label><input type="number" step="any" class="ctrl" data-bind="seo.geoLng"></div>
+                    <div class="field"><label>Price Range &amp; Rating</label><input type="text" class="ctrl" data-bind="business.priceRange"></div>
+                </div>
+                <div id="faqsList"></div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <h2>robots.txt &amp; sitemap.xml Manager</h2>
+                        <small>Publish karte hi robots.txt aur sitemap.xml automatic update ho jaate hain</small>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>robots.txt Content</label>
+                        <textarea class="ctrl" data-bind="seo.robotsTxt" style="min-height:130px; font-family:monospace;"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Current Sitemap XML Preview (Auto-generated)</label>
+                        <textarea id="sitemapPreview" class="ctrl" readonly style="min-height:130px; font-family:monospace; background:#F8FAFC;"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: HERO & SECTIONS -->
+        <section id="tab-sections" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div><h2>Hero Banner &amp; Slides</h2><small>Main banner text &amp; background photos edit, add ya delete karein</small></div>
+                    <button type="button" class="btn btn-navy btn-sm" id="addSlideBtn"><i class="fas fa-plus"></i> Add Hero Slide</button>
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label>Main H1 Heading</label><input type="text" class="ctrl" data-bind="hero.title"></div>
+                    <div class="field"><label>Primary Button Label</label><input type="text" class="ctrl" data-bind="hero.primaryBtn"></div>
+                </div>
+                <div class="field"><label>Hero Description</label><textarea class="ctrl" data-bind="hero.subtitle"></textarea></div>
+                <div class="grid-2">
+                    <div class="field"><label>Trust Stat 1 Value</label><input type="text" class="ctrl" data-bind="hero.stat1Val"></div>
+                    <div class="field"><label>Trust Stat 1 Label</label><input type="text" class="ctrl" data-bind="hero.stat1Label"></div>
+                    <div class="field"><label>Trust Stat 2 Value</label><input type="text" class="ctrl" data-bind="hero.stat2Val"></div>
+                    <div class="field"><label>Trust Stat 2 Label</label><input type="text" class="ctrl" data-bind="hero.stat2Label"></div>
+                </div>
+                <div id="heroSlidesList"></div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-head"><div><h2>Stats Counter Bar (4 Boxes)</h2></div></div>
+                <div id="metricsList" class="grid-2"></div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div><h2>Why Choose Us &amp; Team Leader (Raj Sharma)</h2></div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h3 style="font-size:15px; color:var(--navy); margin-bottom:10px;">Why Choose Us Section</h3>
+                        <div class="field"><label>Heading</label><input type="text" class="ctrl" data-bind="aboutSection.title"></div>
+                        <div class="field"><label>Description</label><textarea class="ctrl" data-bind="aboutSection.subtitle"></textarea></div>
+                        <div class="field">
+                            <label>About Image</label>
+                            <div class="img-picker-row">
+                                <img id="aboutImgPrev" class="thumb-sm" src="" alt="">
+                                <input type="text" class="ctrl" style="flex:1;" data-bind="aboutSection.img">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="openMediaPicker('aboutSection.img')">Pick / Upload</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Bullet Points (1 per line)</label>
+                            <textarea class="ctrl" id="aboutPointsInput" style="min-height:110px;"></textarea>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="font-size:15px; color:var(--navy); margin-bottom:10px;">Team Leader Card</h3>
+                        <div class="field"><label>Name</label><input type="text" class="ctrl" data-bind="leaderSection.name"></div>
+                        <div class="field"><label>Role Badge</label><input type="text" class="ctrl" data-bind="leaderSection.badge"></div>
+                        <div class="field"><label>Bio</label><textarea class="ctrl" data-bind="leaderSection.bio"></textarea></div>
+                        <div class="field">
+                            <label>Leader Photo</label>
+                            <div class="img-picker-row">
+                                <img id="leaderImgPrev" class="thumb-sm" src="" alt="">
+                                <input type="text" class="ctrl" style="flex:1;" data-bind="leaderSection.img">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="openMediaPicker('leaderSection.img')">Pick / Upload</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Skill Tags (comma separated)</label>
+                            <input type="text" class="ctrl" id="leaderTagsInput">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SERVICES -->
+        <section id="tab-services" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <h2>Services Manager</h2>
+                        <small>Nayi service add karein, image badlein, text edit karein ya delete karein</small>
+                    </div>
+                    <button type="button" class="btn btn-navy btn-sm" id="addServiceBtn"><i class="fas fa-plus"></i> Add New Service</button>
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label>Section Heading</label><input type="text" class="ctrl" data-bind="servicesSection.title"></div>
+                    <div class="field"><label>Section Subtitle</label><input type="text" class="ctrl" data-bind="servicesSection.subtitle"></div>
+                </div>
+                <div id="servicesList"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: PHOTO UPLOAD & GALLERY -->
+        <section id="tab-media" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <h2>Upload New Photos to Server (GitHub + Netlify)</h2>
+                        <small>Upload hote hi photo list me aa jayegi — automatically optimized &lt; 4 MB</small>
+                    </div>
+                </div>
+                <div class="upload-zone" id="uploadZone">
+                    <i class="fas fa-cloud-upload-alt" style="font-size:34px; color:var(--navy); margin-bottom:8px;"></i>
+                    <div style="font-weight:800; color:var(--navy);">Click karke photo chunein ya yahan drag-drop karein</div>
+                    <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Supports JPG, PNG, WebP • Auto-resize &amp; instant repo upload</div>
+                    <input type="file" id="mediaFileInput" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
+                </div>
+                <div id="mediaGrid" class="media-grid"></div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <h2>Website Gallery Cards</h2>
+                        <small>Gallery me photos add/edit/delete karein aur Filter Category set karein</small>
+                    </div>
+                    <button type="button" class="btn btn-navy btn-sm" id="addGalleryBtn"><i class="fas fa-plus"></i> Add Gallery Card</button>
+                </div>
+                <div id="galleryList"></div>
+            </div>
+        </section>
+
+        <!-- TAB 5: REVIEWS & CONTACT -->
+        <section id="tab-reviews" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div><h2>Client Reviews (Testimonials)</h2></div>
+                    <button type="button" class="btn btn-navy btn-sm" id="addReviewBtn"><i class="fas fa-plus"></i> Add Review</button>
+                </div>
+                <div id="reviewsList"></div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-head"><div><h2>Contact Info, Jaipur Areas, CTA &amp; Footer</h2></div></div>
+                <div class="grid-3">
+                    <div class="field"><label>Brand Name</label><input type="text" class="ctrl" data-bind="business.name"></div>
+                    <div class="field"><label>Phone Display</label><input type="text" class="ctrl" data-bind="business.phoneDisplay"></div>
+                    <div class="field"><label>WhatsApp Digits (91...)</label><input type="text" class="ctrl" data-bind="business.whatsappNumber"></div>
+                    <div class="field"><label>Contact Email</label><input type="text" class="ctrl" data-bind="business.email"></div>
+                    <div class="field"><label>City</label><input type="text" class="ctrl" data-bind="business.locality"></div>
+                    <div class="field"><label>Google Map Search Query</label><input type="text" class="ctrl" data-bind="business.mapQuery"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label>Street Address</label><input type="text" class="ctrl" data-bind="business.streetAddress"></div>
+                    <div class="field"><label>Full Display Address</label><input type="text" class="ctrl" data-bind="business.fullAddress"></div>
+                </div>
+                <div class="field">
+                    <label>Jaipur Service Coverage Areas (comma separated)</label>
+                    <input type="text" class="ctrl" id="coverageAreasInput">
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label>Pre-Footer CTA Title</label><input type="text" class="ctrl" data-bind="ctaBanner.title"></div>
+                    <div class="field"><label>Pre-Footer CTA Subtitle</label><input type="text" class="ctrl" data-bind="ctaBanner.subtitle"></div>
+                    <div class="field"><label>Footer Bio</label><input type="text" class="ctrl" data-bind="business.footerBio"></div>
+                    <div class="field"><label>Copyright Left</label><input type="text" class="ctrl" data-bind="business.copyrightLeft"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: SEO BLOGS / LANDING PAGES -->
+        <section id="tab-posts" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <h2>SEO Landing Pages &amp; Jaipur Blog Guides</h2>
+                        <small>Naye SEO pages banayein (jaise "Wedding Bouncers in Jaipur") — live URL, sitemap.xml aur homepage Guides section me automatic add ho jayenge</small>
+                    </div>
+                    <button type="button" class="btn btn-navy btn-sm" id="addPostBtn"><i class="fas fa-plus"></i> Create SEO Page / Post</button>
+                </div>
+                <div id="postsList"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- STICKY PUBLISH BAR -->
+    <div id="publishBar" class="publish-bar hidden">
+        <div class="publish-inner">
+            <div class="status-pill">
+                <span id="statusDot" class="dot"></span>
+                <span id="statusText">All changes synced</span>
+            </div>
+            <div class="publish-btns">
+                <button type="button" id="reloadBtn" class="btn btn-dark-ghost btn-sm"><i class="fas fa-sync-alt"></i> Reload Data</button>
+                <button type="button" id="publishBtn" class="btn btn-gold"><i class="fas fa-rocket"></i> Save &amp; Publish Live Website</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEDIA PICKER MODAL -->
+    <div id="mediaModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="panel-head">
+                <div><h2>Select Image or Upload New</h2><small>Kisi bhi image par click karein use select karne ke liye</small></div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeMediaPicker()"><i class="fas fa-times"></i> Close</button>
+            </div>
+            <div class="upload-zone" id="modalUploadZone" style="padding:16px;">
+                <strong><i class="fas fa-plus-circle"></i> Upload New Image from Device</strong>
+                <input type="file" id="modalFileInput" accept="image/jpeg,image/png,image/webp" class="hidden">
+            </div>
+            <div id="modalMediaGrid" class="media-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/.netlify/functions/admin-api';
+        let authToken = sessionStorage.getItem('ar_admin_token') || '';
+        let siteData = null;
+        let repoImages = [];
+        let dirty = false;
+        let pickerCallback = null;
+
+        function esc(s) {
+            return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function toast(msg, isErr = false) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.style.borderLeftColor = isErr ? '#DC2626' : '#D19D40';
+            el.classList.add('show');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.remove('show'), 4500);
+        }
+
+        function markDirty(isDirty = true) {
+            dirty = isDirty;
+            document.getElementById('statusDot').classList.toggle('dirty', isDirty);
+            document.getElementById('statusText').textContent = isDirty
+                ? 'Unsaved edits — Click "Save & Publish" to update live site'
+                : 'Synced cleanly with GitHub & Live Website';
+        }
+
+        function getByPath(obj, pathStr) {
+            return pathStr.split('.').reduce((acc, k) => (acc ? acc[k] : undefined), obj);
+        }
+        function setByPath(obj, pathStr, val) {
+            const parts = pathStr.split('.');
+            let cur = obj;
+            for (let i = 0; i < parts.length - 1; i++) {
+                if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
+                cur = cur[parts[i]];
+            }
+            cur[parts[parts.length - 1]] = val;
+        }
+
+        async function apiCall(payload) {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(authToken ? { Authorization: 'Bearer ' + authToken } : {})
+                },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response' }));
+            if (!res.ok || !data.ok) {
+                if (res.status === 401 && payload.action !== 'login') {
+                    logout();
+                }
+                const err = new Error(data.error || `HTTP ${res.status}`);
+                err.data = data;
+                throw err;
+            }
+            return data;
+        }
+
+        function logout() {
+            authToken = '';
+            sessionStorage.removeItem('ar_admin_token');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('publishBar').classList.add('hidden');
+            document.getElementById('logoutBtn').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+        }
+
+        async function checkStatus() {
+            try {
+                const st = await apiCall({ action: 'status' });
+                const warn = document.getElementById('setupWarn');
+                if (!st.configured) {
+                    warn.innerHTML = `<strong>Setup Pending on Netlify:</strong> Netlify Dashboard -> <b>Project configuration -> Environment variables</b> me ye add karein: <code>${esc((st.missing || []).join('</code>, <code>'))}</code>, fir ek redeploy kar dein.`;
+                    warn.classList.remove('hidden');
+                } else {
+                    warn.classList.add('hidden');
+                }
+            } catch {}
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
+            try {
+                const res = await apiCall({ action: 'login', password: document.getElementById('adminPass').value });
+                authToken = res.token;
+                sessionStorage.setItem('ar_admin_token', authToken);
+                await loadDashboard();
+            } catch (err) {
+                toast(err.message, true);
+                if (err.data && err.data.missing) checkStatus();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-unlock-alt"></i> Open Admin Panel';
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        async function loadDashboard() {
+            const res = await apiCall({ action: 'load' });
+            siteData = res.siteData;
+            repoImages = res.images || [];
+            document.getElementById('sitemapPreview').value = res.sitemapXml || '';
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('publishBar').classList.remove('hidden');
+            document.getElementById('logoutBtn').classList.remove('hidden');
+            bindAllFields();
+            renderAllLists();
+            updateSerpPreview();
+            markDirty(false);
+        }
+
+        function bindAllFields() {
+            document.querySelectorAll('[data-bind]').forEach((el) => {
+                const p = el.dataset.bind;
+                el.value = getByPath(siteData, p) ?? '';
+                el.oninput = () => {
+                    const v = el.type === 'number' ? Number(el.value) : el.value;
+                    setByPath(siteData, p, v);
+                    if (p === 'aboutSection.img') document.getElementById('aboutImgPrev').src = imgPreviewUrl(v);
+                    if (p === 'leaderSection.img') document.getElementById('leaderImgPrev').src = imgPreviewUrl(v);
+                    updateSerpPreview();
+                    markDirty(true);
+                };
+            });
+
+            document.getElementById('aboutImgPrev').src = imgPreviewUrl(siteData.aboutSection.img);
+            document.getElementById('leaderImgPrev').src = imgPreviewUrl(siteData.leaderSection.img);
+
+            const pts = document.getElementById('aboutPointsInput');
+            pts.value = (siteData.aboutSection.points || []).join('\n');
+            pts.oninput = () => {
+                siteData.aboutSection.points = pts.value.split('\n').map((s) => s.trim()).filter(Boolean);
+                markDirty(true);
+            };
+
+            const tags = document.getElementById('leaderTagsInput');
+            tags.value = (siteData.leaderSection.tags || []).join(', ');
+            tags.oninput = () => {
+                siteData.leaderSection.tags = tags.value.split(',').map((s) => s.trim()).filter(Boolean);
+                markDirty(true);
+            };
+
+            const cov = document.getElementById('coverageAreasInput');
+            cov.value = (siteData.business.coverageAreas || []).join(', ');
+            cov.oninput = () => {
+                siteData.business.coverageAreas = cov.value.split(',').map((s) => s.trim()).filter(Boolean);
+                markDirty(true);
+            };
+        }
+
+        function imgPreviewUrl(pathStr) {
+            if (!pathStr) return '';
+            if (pathStr.startsWith('http')) return pathStr;
+            const found = repoImages.find((x) => x.path === pathStr);
+            if (found && found.rawUrl) return found.rawUrl;
+            return pathStr;
+        }
+
+        function updateSerpPreview() {
+            const t = siteData.seo.title || '';
+            const d = siteData.seo.description || '';
+            document.getElementById('serpUrl').textContent = siteData.seo.canonical || 'https://arsecurirty.site/';
+            document.getElementById('serpTitle').textContent = t;
+            document.getElementById('serpDesc').textContent = d;
+            document.getElementById('titleCount').textContent = `${t.length} chars (ideal 50–65)`;
+            document.getElementById('descCount').textContent = `${d.length} chars (ideal 140–160)`;
+        }
+
+        function renderAllLists() {
+            renderFaqs();
+            renderSlides();
+            renderMetrics();
+            renderServices();
+            renderMediaGrid();
+            renderGallery();
+            renderReviews();
+            renderPosts();
+        }
+
+        function renderFaqs() {
+            const wrap = document.getElementById('faqsList');
+            wrap.innerHTML = (siteData.faqs || []).map((f, i) => `
+                <div class="repeat-item">
+                    <div class="repeat-head"><strong>FAQ #${i + 1}</strong><button type="button" class="btn btn-red btn-sm" onclick="removeArr('faqs', ${i}, renderFaqs)"><i class="fas fa-trash"></i> Delete</button></div>
+                    <div class="field"><label>Question</label><input class="ctrl" value="${esc(f.q)}" oninput="updateArr('faqs', ${i}, 'q', this.value)"></div>
+                    <div class="field"><label>Answer</label><textarea class="ctrl" oninput="updateArr('faqs', ${i}, 'a', this.value)">${esc(f.a)}</textarea></div>
+                </div>`).join('');
+        }
+
+        function renderSlides() {
+            const wrap = document.getElementById('heroSlidesList');
+            wrap.innerHTML = (siteData.hero.slides || []).map((sl, i) => `
+                <div class="repeat-item">
+                    <div class="repeat-head"><strong>Hero Slide #${i + 1}</strong><button type="button" class="btn btn-red btn-sm" onclick="removeNestedArr('hero.slides', ${i}, renderSlides)"><i class="fas fa-trash"></i> Remove</button></div>
+                    <div class="img-picker-row" style="margin-bottom:10px;">
+                        <img class="thumb-sm" src="${esc(imgPreviewUrl(sl.img))}" alt="">
+                        <div style="flex:1;"><input class="ctrl" value="${esc(sl.img)}" oninput="updateNestedArr('hero.slides', ${i}, 'img', this.value)" placeholder="Image path"></div>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openMediaPickerArr('hero.slides', ${i}, 'img', renderSlides)">Pick / Upload</button>
+                    </div>
+                    <div class="field"><label>Image Alt Text (SEO)</label><input class="ctrl" value="${esc(sl.alt)}" oninput="updateNestedArr('hero.slides', ${i}, 'alt', this.value)"></div>
+                </div>`).join('');
+        }
+
+        function renderMetrics() {
+            const wrap = document.getElementById('metricsList');
+            wrap.innerHTML = (siteData.metrics || []).map((m, i) => `
+                <div class="repeat-item">
+                    <div class="grid-2">
+                        <div class="field"><label>Number</label><input class="ctrl" value="${esc(m.val)}" oninput="updateArr('metrics', ${i}, 'val', this.value)"></div>
+                        <div class="field"><label>Label</label><input class="ctrl" value="${esc(m.label)}" oninput="updateArr('metrics', ${i}, 'label', this.value)"></div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderServices() {
+            const wrap = document.getElementById('servicesList');
+            wrap.innerHTML = (siteData.servicesSection.items || []).map((sv, i) => `
+                <div class="repeat-item">
+                    <div class="repeat-head">
+                        <strong>Service #${i + 1}: ${esc(sv.title)}</strong>
+                        <button type="button" class="btn btn-red btn-sm" onclick="removeNestedArr('servicesSection.items', ${i}, renderServices)"><i class="fas fa-trash"></i> Delete Service</button>
+                    </div>
+                    <div class="img-picker-row" style="margin-bottom:12px;">
+                        <img class="thumb-sm" src="${esc(imgPreviewUrl(sv.img))}" alt="">
+                        <input class="ctrl" style="flex:1;" value="${esc(sv.img)}" oninput="updateNestedArr('servicesSection.items', ${i}, 'img', this.value)">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openMediaPickerArr('servicesSection.items', ${i}, 'img', renderServices)">Pick / Upload Photo</button>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field"><label>Service Title</label><input class="ctrl" value="${esc(sv.title)}" oninput="updateNestedArr('servicesSection.items', ${i}, 'title', this.value)"></div>
+                        <div class="field"><label>Photo Badge</label><input class="ctrl" value="${esc(sv.badge)}" oninput="updateNestedArr('servicesSection.items', ${i}, 'badge', this.value)"></div>
+                        <div class="field"><label>Button Text</label><input class="ctrl" value="${esc(sv.ctaText)}" oninput="updateNestedArr('servicesSection.items', ${i}, 'ctaText', this.value)"></div>
+                    </div>
+                    <div class="field"><label>Description</label><textarea class="ctrl" oninput="updateNestedArr('servicesSection.items', ${i}, 'desc', this.value)">${esc(sv.desc)}</textarea></div>
+                </div>`).join('');
+        }
+
+        function renderMediaGrid() {
+            const wrap = document.getElementById('mediaGrid');
+            wrap.innerHTML = repoImages.map((img) => `
+                <div class="media-card">
+                    <img src="${esc(img.rawUrl || img.path)}" alt="${esc(img.path)}" loading="lazy">
+                    <div class="media-meta">
+                        <div>
+                            <div class="media-name">${esc(img.path)}</div>
+                            <div style="color:var(--muted);">${Math.round((img.size || 0) / 1024)} KB</div>
+                        </div>
+                        <div class="media-btns">
+                            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="copyPath('${esc(img.path)}')"><i class="fas fa-copy"></i> Copy</button>
+                            <button type="button" class="btn btn-red btn-sm" onclick="deleteRepoImage('${esc(img.path)}')" title="Delete image from repo"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderGallery() {
+            const wrap = document.getElementById('galleryList');
+            wrap.innerHTML = (siteData.gallerySection.items || []).map((g, i) => `
+                <div class="repeat-item">
+                    <div class="repeat-head">
+                        <strong>Gallery Photo #${i + 1}</strong>
+                        <button type="button" class="btn btn-red btn-sm" onclick="removeNestedArr('gallerySection.items', ${i}, renderGallery)"><i class="fas fa-trash"></i> Remove Card</button>
+                    </div>
+                    <div class="img-picker-row" style="margin-bottom:10px;">
+                        <img class="thumb-sm" src="${esc(imgPreviewUrl(g.img))}" alt="">
+                        <input class="ctrl" style="flex:1;" value="${esc(g.img)}" oninput="updateNestedArr('gallerySection.items', ${i}, 'img', this.value)">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openMediaPickerArr('gallerySection.items', ${i}, 'img', renderGallery)">Pick / Upload</button>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field"><label>Caption / Alt Text</label><input class="ctrl" value="${esc(g.cap)}" oninput="updateNestedArr('gallerySection.items', ${i}, 'cap', this.value)"></div>
+                        <div class="field"><label>Hover Badge Label</label><input class="ctrl" value="${esc(g.badge)}" oninput="updateNestedArr('gallerySection.items', ${i}, 'badge', this.value)"></div>
+                        <div class="field">
+                            <label>Filter Tab</label>
+                            <select class="ctrl" onchange="updateNestedArr('gallerySection.items', ${i}, 'cat', this.value)">
+                                <option value="pso" ${g.cat === 'pso' ? 'selected' : ''}>Armed PSO &amp; Convoy</option>
+                                <option value="field" ${g.cat !== 'pso' ? 'selected' : ''}>Bouncer &amp; Events</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderReviews() {
+            const wrap = document.getElementById('reviewsList');
+            wrap.innerHTML = (siteData.testimonialsSection.items || []).map((rv, i) => `
+                <div class="repeat-item">
+                    <div class="repeat-head"><strong>Review #${i + 1}</strong><button type="button" class="btn btn-red btn-sm" onclick="removeNestedArr('testimonialsSection.items', ${i}, renderReviews)"><i class="fas fa-trash"></i> Delete</button></div>
+                    <div class="grid-3">
+                        <div class="field"><label>Initials</label><input class="ctrl" value="${esc(rv.initials)}" oninput="updateNestedArr('testimonialsSection.items', ${i}, 'initials', this.value)"></div>
+                        <div class="field"><label>Client Name</label><input class="ctrl" value="${esc(rv.name)}" oninput="updateNestedArr('testimonialsSection.items', ${i}, 'name', this.value)"></div>
+                        <div class="field"><label>Jaipur Location</label><input class="ctrl" value="${esc(rv.location)}" oninput="updateNestedArr('testimonialsSection.items', ${i}, 'location', this.value)"></div>
+                    </div>
+                    <div class="field"><label>Review Text</label><textarea class="ctrl" oninput="updateNestedArr('testimonialsSection.items', ${i}, 'text', this.value)">${esc(rv.text)}</textarea></div>
+                </div>`).join('');
+        }
+
+        function renderPosts() {
+            const wrap = document.getElementById('postsList');
+            if (!siteData.posts || !siteData.posts.length) {
+                wrap.innerHTML = `<div style="padding:22px; text-align:center; color:var(--muted); background:#F8FAFC; border-radius:8px;">Abhi koi extra SEO blog/landing page nahi banaya hai. Upar <b>Create SEO Page / Post</b> par click karke naya page banayein — URL <code>https://arsecurirty.site/posts/...</code> automatic live ho jayega!</div>`;
+                return;
+            }
+            wrap.innerHTML = siteData.posts.map((p, i) => `
+                <div class="repeat-item">
+                    <div class="repeat-head">
+                        <strong>SEO Page #${i + 1}: /posts/${esc(p.slug)}.html</strong>
+                        <button type="button" class="btn btn-red btn-sm" onclick="removeArr('posts', ${i}, renderPosts)"><i class="fas fa-trash"></i> Delete Page</button>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field"><label>Page Title (H1)</label><input class="ctrl" value="${esc(p.title)}" oninput="updatePostSlugAndField(${i}, 'title', this.value)"></div>
+                        <div class="field"><label>URL Slug</label><input class="ctrl" value="${esc(p.slug)}" oninput="updateArr('posts', ${i}, 'slug', this.value)"></div>
+                        <div class="field"><label>Category</label><input class="ctrl" value="${esc(p.category)}" oninput="updateArr('posts', ${i}, 'category', this.value)"></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field"><label>SEO Meta Title</label><input class="ctrl" value="${esc(p.seoTitle)}" oninput="updateArr('posts', ${i}, 'seoTitle', this.value)"></div>
+                        <div class="field"><label>SEO Keywords</label><input class="ctrl" value="${esc(p.keywords)}" oninput="updateArr('posts', ${i}, 'keywords', this.value)"></div>
+                    </div>
+                    <div class="field"><label>SEO Meta Description</label><input class="ctrl" value="${esc(p.seoDesc)}" oninput="updateArr('posts', ${i}, 'seoDesc', this.value)"></div>
+                    <div class="img-picker-row" style="margin-bottom:10px;">
+                        <img class="thumb-sm" src="${esc(imgPreviewUrl(p.img))}" alt="">
+                        <input class="ctrl" style="flex:1;" value="${esc(p.img)}" oninput="updateArr('posts', ${i}, 'img', this.value)" placeholder="Featured image path">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openMediaPickerArr('posts', ${i}, 'img', renderPosts)">Pick / Upload Image</button>
+                    </div>
+                    <div class="field"><label>Short Summary (Homepage Card)</label><textarea class="ctrl" style="min-height:60px;" oninput="updateArr('posts', ${i}, 'summary', this.value)">${esc(p.summary)}</textarea></div>
+                    <div class="field"><label>Full Article Body (Use "## Heading" and "- Bullet" lines cleanly)</label><textarea class="ctrl" style="min-height:140px;" oninput="updateArr('posts', ${i}, 'body', this.value)">${esc(p.body)}</textarea></div>
+                </div>`).join('');
+        }
+
+        window.updateArr = (key, idx, field, val) => { siteData[key][idx][field] = val; markDirty(true); };
+        window.removeArr = (key, idx, reRender) => { siteData[key].splice(idx, 1); reRender(); markDirty(true); };
+        window.updateNestedArr = (pathStr, idx, field, val) => { getByPath(siteData, pathStr)[idx][field] = val; markDirty(true); };
+        window.removeNestedArr = (pathStr, idx, reRender) => { getByPath(siteData, pathStr).splice(idx, 1); reRender(); markDirty(true); };
+        window.updatePostSlugAndField = (idx, field, val) => {
+            siteData.posts[idx][field] = val;
+            if (!siteData.posts[idx]._manualSlug) {
+                siteData.posts[idx].slug = val.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 72) || 'guide';
+            }
+            markDirty(true);
+        };
+
+        document.getElementById('addFaqBtn').onclick = () => { siteData.faqs.push({ q: 'New question about AR Security Jaipur?', a: 'Write clear answer here.' }); renderFaqs(); markDirty(true); };
+        document.getElementById('addSlideBtn').onclick = () => { siteData.hero.slides.push({ img: 'hero-jaipur-palace.jpg', alt: 'AR Security Jaipur', fallback: '' }); renderSlides(); markDirty(true); };
+        document.getElementById('addServiceBtn').onclick = () => { siteData.servicesSection.items.push({ title: 'New Security Service', badge: '24/7 Squad', img: 'team-vip-escort.jpg', desc: 'Service details here.', ctaText: 'Request Team' }); renderServices(); markDirty(true); };
+        document.getElementById('addGalleryBtn').onclick = () => { siteData.gallerySection.items.unshift({ img: (repoImages[0] && repoImages[0].path) || 'team-vip-escort.jpg', cap: 'AR Security Team', badge: 'Security Team', cat: 'field' }); renderGallery(); markDirty(true); };
+        document.getElementById('addReviewBtn').onclick = () => { siteData.testimonialsSection.items.push({ initials: 'AR', name: 'New Client', location: 'Jaipur', text: 'Great security and disciplined bouncers.' }); renderReviews(); markDirty(true); };
+        document.getElementById('addPostBtn').onclick = () => {
+            siteData.posts.unshift({
+                slug: 'wedding-bouncers-in-jaipur',
+                title: 'How to Hire Trained Wedding Bouncers in Jaipur',
+                seoTitle: 'Hire Trained Wedding Bouncers in Jaipur | AR Security Guide',
+                seoDesc: 'Complete guide to booking black-suit bouncers and VIP security guards for weddings and events in Jaipur.',
+                keywords: 'wedding bouncers Jaipur, marriage security guards Jaipur, AR Security',
+                category: 'Jaipur Guide',
+                date: new Date().toISOString().slice(0, 10),
+                img: 'team-vip-escort.jpg',
+                summary: 'Tips for booking police-verified black-suit bouncers and crowd management teams for Jaipur weddings.',
+                body: '## Why Hire Trained Wedding Security in Jaipur\nBig weddings in Jaipur require disciplined entry control, VIP family protection, and smooth parking management.\n\n## What AR Security Provides\n- Well-dressed black suit bouncers\n- 24/7 shift coverage across all Jaipur venues\n- Licensed & verified guards since 2008'
+            });
+            renderPosts();
+            markDirty(true);
+        };
+
+        window.copyPath = async (p) => {
+            try { await navigator.clipboard.writeText(p); toast(`Copied: ${p}`); } catch { toast(p); }
+        };
+
+        window.deleteRepoImage = async (filePath) => {
+            if (!confirm(`Confirm delete "${filePath}" permanently from repo? (Make sure koi active Service/Gallery card is image ko use na kar rahi ho.)`)) return;
+            try {
+                await apiCall({ action: 'delete_file', path: filePath });
+                repoImages = repoImages.filter((x) => x.path !== filePath);
+                renderMediaGrid();
+                toast(`Deleted ${filePath}`);
+            } catch (err) {
+                toast(err.message, true);
+            }
+        };
+
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('File read failed'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Invalid image file'));
+                    img.onload = () => {
+                        const maxSide = 1600;
+                        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                        const w = Math.max(1, Math.round(img.width * scale));
+                        const h = Math.max(1, Math.round(img.height * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.90);
+                        resolve({ base64: dataUrl, dataUrl, filename: file.name.replace(/\.[^.]+$/, '') + '.jpg' });
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleFileUploads(files, onUploaded) {
+            for (const f of Array.from(files)) {
+                try {
+                    toast(`Uploading ${f.name}...`);
+                    const compressed = await compressImageFile(f);
+                    const res = await apiCall({ action: 'upload_image', filename: compressed.filename, base64: compressed.base64 });
+                    repoImages.unshift({ path: res.path, size: Math.round(compressed.base64.length * 0.75), rawUrl: res.rawUrl || compressed.dataUrl });
+                    renderMediaGrid();
+                    if (typeof onUploaded === 'function') onUploaded(res.path);
+                    toast(`Uploaded: ${res.path}`);
+                } catch (err) {
+                    toast(`Upload failed (${f.name}): ${err.message}`, true);
+                }
+            }
+        }
+
+        const upZone = document.getElementById('uploadZone');
+        const upInput = document.getElementById('mediaFileInput');
+        upZone.onclick = () => upInput.click();
+        upZone.ondragover = (e) => { e.preventDefault(); upZone.classList.add('drag'); };
+        upZone.ondragleave = () => upZone.classList.remove('drag');
+        upZone.ondrop = (e) => { e.preventDefault(); upZone.classList.remove('drag'); handleFileUploads(e.dataTransfer.files); };
+        upInput.onchange = (e) => { handleFileUploads(e.target.files); upInput.value = ''; };
+
+        function renderModalMedia() {
+            document.getElementById('modalMediaGrid').innerHTML = repoImages.map((img) => `
+                <div class="media-card" style="cursor:pointer;" onclick="pickMedia('${esc(img.path)}')">
+                    <img src="${esc(img.rawUrl || img.path)}" alt="${esc(img.path)}">
+                    <div class="media-meta"><div class="media-name">${esc(img.path)}</div><span class="btn btn-navy btn-sm">Use This Photo</span></div>
+                </div>`).join('');
+        }
+
+        window.openMediaPicker = (fieldPath) => {
+            pickerCallback = (chosen) => {
+                setByPath(siteData, fieldPath, chosen);
+                bindAllFields();
+                markDirty(true);
+            };
+            renderModalMedia();
+            document.getElementById('mediaModal').classList.add('open');
+        };
+
+        window.openMediaPickerArr = (pathStr, idx, field, reRender) => {
+            pickerCallback = (chosen) => {
+                const arr = pathStr.includes('.') ? getByPath(siteData, pathStr) : siteData[pathStr];
+                arr[idx][field] = chosen;
+                reRender();
+                markDirty(true);
+            };
+            renderModalMedia();
+            document.getElementById('mediaModal').classList.add('open');
+        };
+
+        window.pickMedia = (chosen) => {
+            if (pickerCallback) pickerCallback(chosen);
+            closeMediaPicker();
+        };
+
+        window.closeMediaPicker = () => {
+            document.getElementById('mediaModal').classList.remove('open');
+            pickerCallback = null;
+        };
+
+        document.getElementById('modalUploadZone').onclick = () => document.getElementById('modalFileInput').click();
+        document.getElementById('modalFileInput').onchange = (e) => {
+            handleFileUploads(e.target.files, (newPath) => {
+                renderModalMedia();
+                pickMedia(newPath);
+            });
+            e.target.value = '';
+        };
+
+        document.getElementById('reloadBtn').onclick = () => {
+            if (dirty && !confirm('Unsaved edits lost ho jayenge. Confirm reload?')) return;
+            loadDashboard().then(() => toast('Reloaded latest data from GitHub')).catch((e) => toast(e.message, true));
+        };
+
+        document.getElementById('publishBtn').onclick = async () => {
+            const btn = document.getElementById('publishBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing...';
+            try {
+                const res = await apiCall({ action: 'publish', siteData });
+                document.getElementById('sitemapPreview').value = res.sitemapXml || '';
+                markDirty(false);
+                toast('Published! Netlify ~15 sec me live site update kar dega.');
+            } catch (err) {
+                toast('Publish failed: ' + err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-rocket"></i> Save & Publish Live Website';
+            }
+        };
+
+        if (authToken) {
+            loadDashboard().catch(() => { logout(); checkStatus(); });
+        } else {
+            checkStatus();
+        }
+    </script>
+</body>
+</html>
